@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IMI",
+    "B B"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot",
+      "data": 0
+    },
+    "M": {
+      "item": "minecraft:minecart",
+      "data": 0
+    },
+    "B": {
+      "item": "minecraft:coal_block",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "underground:car"
+  }
+}

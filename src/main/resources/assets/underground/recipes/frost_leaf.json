@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:reeds",
+      "data": 0
+    },
+    {
+      "item": "minecraft:sugar",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "underground:frost_leaf",
+    "count": 2
+  }
+}

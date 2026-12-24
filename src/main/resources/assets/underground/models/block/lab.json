@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "underground:blocks/lab_top",
+    "side": "underground:blocks/lab_side",
+    "bottom": "underground:blocks/lab_side"
+  }
+}

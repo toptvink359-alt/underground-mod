@@ -2,6 +2,8 @@ package com.underground.mod.client;
 
 import com.underground.mod.common.ModRegistry;
 import com.underground.mod.main.UndergroundMod;
+import com.underground.mod.vehicles.EntityCar;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -14,6 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class ModModels {
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
+        RenderingRegistry.registerEntityRenderingHandler(EntityCar.class, RenderCar::new);
         for (Item item : ModRegistry.ITEMS) {
             ModelLoader.setCustomModelResourceLocation(item, 0,
                     new ModelResourceLocation(item.getRegistryName(), "inventory"));

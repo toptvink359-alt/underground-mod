@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone",
+      "data": 0
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "underground:ember_salt",
+    "count": 2
+  }
+}

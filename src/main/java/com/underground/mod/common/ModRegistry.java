@@ -2,6 +2,15 @@ package com.underground.mod.common;
 
 import com.underground.mod.blocks.BlockPlanter;
 import com.underground.mod.items.ItemBud;
+import com.underground.mod.items.ItemDose;
+import com.underground.mod.items.Substance;
+import com.underground.mod.machines.BlockMachine;
+import com.underground.mod.machines.MachineType;
+import com.underground.mod.vehicles.EntityCar;
+import com.underground.mod.vehicles.ItemCar;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.common.registry.EntityEntry;
+import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
 import com.underground.mod.main.UndergroundMod;
 import com.underground.mod.plants.BlockStrain;
 import com.underground.mod.plants.Strain;
@@ -36,6 +45,9 @@ public final class ModRegistry {
 
     public static BlockPlanter planter;
     public static Item fertilizer;
+    public static Item moonEssence, emberSalt, frostLeaf, frostPaste, rawCrystal, rawDust, sludge;
+    public static Item rollEmerald, rollNight, rollSun, crystal, pureDust, car;
+    public static final Map<MachineType, Block> MACHINES = new EnumMap<>(MachineType.class);
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
@@ -43,6 +55,14 @@ public final class ModRegistry {
         setup(planter, "planter");
         planter.setCreativeTab(TAB);
         event.getRegistry().register(planter);
+
+        for (MachineType type : MachineType.values()) {
+            Block machine = new BlockMachine(type);
+            setup(machine, type.id);
+            machine.setCreativeTab(TAB);
+            MACHINES.put(type, machine);
+            event.getRegistry().register(machine);
+        }
 
         for (Strain strain : Strain.values()) {
             BlockStrain plant = new BlockStrain(strain);
@@ -60,9 +80,39 @@ public final class ModRegistry {
             SEEDS.put(strain, add(new ItemSeeds(PLANTS.get(strain), planter), "seeds_" + strain.id));
             BUDS.put(strain, add(new ItemBud(), "bud_" + strain.id));
         }
+        for (MachineType type : MachineType.values()) {
+            add(new ItemBlock(MACHINES.get(type)), type.id);
+        }
+        moonEssence = add(new Item(), "moon_essence");
+        emberSalt = add(new Item(), "ember_salt");
+        frostLeaf = add(new Item(), "frost_leaf");
+        frostPaste = add(new Item(), "frost_paste");
+        rawCrystal = add(new ItemBud(), "raw_crystal");
+        rawDust = add(new ItemBud(), "raw_dust");
+        sludge = add(new Item(), "sludge");
+        rollEmerald = dose(Substance.EMERALD);
+        rollNight = dose(Substance.NIGHT);
+        rollSun = dose(Substance.SUN);
+        crystal = dose(Substance.CRYSTAL);
+        pureDust = dose(Substance.DUST);
+        car = add(new ItemCar(), "car");
         for (Item item : ITEMS) {
             event.getRegistry().register(item);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerEntities(RegistryEvent.Register<EntityEntry> event) {
+        event.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntityCar.class)
+                .id(new ResourceLocation(UndergroundMod.MODID, "car"), 0)
+                .name("underground.car")
+                .tracker(80, 1, true)
+                .build());
+    }
+
+    private static Item dose(Substance substance) {
+        return add(new ItemDose(substance), substance.id);
     }
 
     private static void setup(Block block, String name) {

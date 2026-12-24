@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "underground:blocks/purifier_top",
+    "side": "underground:blocks/purifier_side",
+    "bottom": "underground:blocks/purifier_side"
+  }
+}
