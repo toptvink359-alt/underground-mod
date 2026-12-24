@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:dye",
+      "data": 15
+    },
+    {
+      "item": "minecraft:dirt",
+      "data": 0
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "underground:fertilizer",
+    "count": 4
+  }
+}

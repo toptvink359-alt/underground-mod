@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "fertilized=false,water=0": {
+      "model": "underground:planter_0_0"
+    },
+    "fertilized=true,water=0": {
+      "model": "underground:planter_0_1"
+    },
+    "fertilized=false,water=1": {
+      "model": "underground:planter_1_0"
+    },
+    "fertilized=true,water=1": {
+      "model": "underground:planter_1_1"
+    },
+    "fertilized=false,water=2": {
+      "model": "underground:planter_2_0"
+    },
+    "fertilized=true,water=2": {
+      "model": "underground:planter_2_1"
+    },
+    "fertilized=false,water=3": {
+      "model": "underground:planter_3_0"
+    },
+    "fertilized=true,water=3": {
+      "model": "underground:planter_3_1"
+    }
+  }
+}

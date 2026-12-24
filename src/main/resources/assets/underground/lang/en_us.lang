@@ -1,0 +1,13 @@
+itemGroup.underground=Crime & Underground
+tile.underground.planter.name=Planter
+item.underground.fertilizer.name=Fertilizer
+tooltip.underground.quality=Quality: %s/100
+item.underground.seeds_emerald.name=Emerald Seeds
+item.underground.bud_emerald.name=Emerald Bud
+tile.underground.plant_emerald.name=Emerald Plant
+item.underground.seeds_night.name=Night Seeds
+item.underground.bud_night.name=Night Bud
+tile.underground.plant_night.name=Night Plant
+item.underground.seeds_sun.name=Sun Seeds
+item.underground.bud_sun.name=Sun Bud
+tile.underground.plant_sun.name=Sun Plant

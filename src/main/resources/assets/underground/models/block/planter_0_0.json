@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "underground:blocks/planter_top_0_0",
+    "side": "underground:blocks/planter_side",
+    "bottom": "underground:blocks/planter_side"
+  }
+}

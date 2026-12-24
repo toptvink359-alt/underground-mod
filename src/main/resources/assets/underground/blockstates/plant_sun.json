@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "underground:sun_0"
+    },
+    "age=1": {
+      "model": "underground:sun_1"
+    },
+    "age=2": {
+      "model": "underground:sun_2"
+    },
+    "age=3": {
+      "model": "underground:sun_3"
+    },
+    "age=4": {
+      "model": "underground:sun_4"
+    },
+    "age=5": {
+      "model": "underground:sun_5"
+    },
+    "age=6": {
+      "model": "underground:sun_6"
+    },
+    "age=7": {
+      "model": "underground:sun_7"
+    }
+  }
+}

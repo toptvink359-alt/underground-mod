@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "underground:emerald_0"
+    },
+    "age=1": {
+      "model": "underground:emerald_1"
+    },
+    "age=2": {
+      "model": "underground:emerald_2"
+    },
+    "age=3": {
+      "model": "underground:emerald_3"
+    },
+    "age=4": {
+      "model": "underground:emerald_4"
+    },
+    "age=5": {
+      "model": "underground:emerald_5"
+    },
+    "age=6": {
+      "model": "underground:emerald_6"
+    },
+    "age=7": {
+      "model": "underground:emerald_7"
+    }
+  }
+}

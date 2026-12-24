@@ -1,0 +1,13 @@
+itemGroup.underground=Криминал и подполье
+tile.underground.planter.name=Кадка для растений
+item.underground.fertilizer.name=Удобрение
+tooltip.underground.quality=Качество: %s/100
+item.underground.seeds_emerald.name=Изумрудный ганджубасик (семена)
+item.underground.bud_emerald.name=Изумрудный ганджубасик
+tile.underground.plant_emerald.name=Изумрудный куст
+item.underground.seeds_night.name=Ночной ганджубасик (семена)
+item.underground.bud_night.name=Ночной ганджубасик
+tile.underground.plant_night.name=Ночной куст
+item.underground.seeds_sun.name=Солнечный ганджубасик (семена)
+item.underground.bud_sun.name=Солнечный ганджубасик
+tile.underground.plant_sun.name=Солнечный куст
