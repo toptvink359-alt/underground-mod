@@ -24,7 +24,7 @@ import java.util.Map;
 public final class ModRegistry {
     public static final CreativeTabs TAB = new CreativeTabs(UndergroundMod.MODID) {
         @Override
-        public ItemStack getTabIconItem() {
+        public ItemStack createIcon() {
             return new ItemStack(BUDS.get(Strain.NIGHT));
         }
     };
@@ -67,12 +67,12 @@ public final class ModRegistry {
 
     private static void setup(Block block, String name) {
         block.setRegistryName(UndergroundMod.MODID, name);
-        block.setUnlocalizedName(UndergroundMod.MODID + "." + name);
+        block.setTranslationKey(UndergroundMod.MODID + "." + name);
     }
 
     private static Item add(Item item, String name) {
         item.setRegistryName(UndergroundMod.MODID, name);
-        item.setUnlocalizedName(UndergroundMod.MODID + "." + name);
+        item.setTranslationKey(UndergroundMod.MODID + "." + name);
         item.setCreativeTab(TAB);
         ITEMS.add(item);
         return item;
