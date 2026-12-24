@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle",
+      "data": 0
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "data": 0
+    },
+    {
+      "item": "minecraft:sugar",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "underground:antidote"
+  }
+}

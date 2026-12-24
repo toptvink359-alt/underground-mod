@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = UndergroundMod.MODID, name = "Crime & Underground", version = "0.2.0",
+@Mod(modid = UndergroundMod.MODID, name = "Crime & Underground", version = "0.3.0",
         acceptedMinecraftVersions = "[1.12.2]")
 public class UndergroundMod {
     public static final String MODID = "underground";

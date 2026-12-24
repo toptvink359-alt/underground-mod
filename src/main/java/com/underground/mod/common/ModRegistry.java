@@ -1,6 +1,9 @@
 package com.underground.mod.common;
 
 import com.underground.mod.blocks.BlockPlanter;
+import com.underground.mod.entities.EntityDealer;
+import com.underground.mod.entities.ItemDealer;
+import com.underground.mod.items.ItemAntidote;
 import com.underground.mod.items.ItemBud;
 import com.underground.mod.items.ItemDose;
 import com.underground.mod.items.Substance;
@@ -47,6 +50,7 @@ public final class ModRegistry {
     public static Item fertilizer;
     public static Item moonEssence, emberSalt, frostLeaf, frostPaste, rawCrystal, rawDust, sludge;
     public static Item rollEmerald, rollNight, rollSun, crystal, pureDust, car;
+    public static Item antidote, fuelCan, dealerContract;
     public static final Map<MachineType, Block> MACHINES = new EnumMap<>(MachineType.class);
 
     @SubscribeEvent
@@ -96,6 +100,9 @@ public final class ModRegistry {
         crystal = dose(Substance.CRYSTAL);
         pureDust = dose(Substance.DUST);
         car = add(new ItemCar(), "car");
+        antidote = add(new ItemAntidote(), "antidote");
+        fuelCan = add(new Item(), "fuel_can");
+        dealerContract = add(new ItemDealer(), "dealer_contract");
         for (Item item : ITEMS) {
             event.getRegistry().register(item);
         }
@@ -108,6 +115,12 @@ public final class ModRegistry {
                 .id(new ResourceLocation(UndergroundMod.MODID, "car"), 0)
                 .name("underground.car")
                 .tracker(80, 1, true)
+                .build());
+        event.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntityDealer.class)
+                .id(new ResourceLocation(UndergroundMod.MODID, "dealer"), 1)
+                .name("underground.dealer")
+                .tracker(64, 3, true)
                 .build());
     }
 

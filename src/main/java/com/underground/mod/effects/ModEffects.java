@@ -16,6 +16,9 @@ public final class ModEffects {
     public static Potion recovery;
     public static Potion crash;
     public static Potion withdrawal;
+    public static Potion crystalHigh;
+    public static Potion dustHigh;
+    public static Potion psychosis;
 
     @SubscribeEvent
     public static void register(RegistryEvent.Register<Potion> event) {
@@ -29,7 +32,11 @@ public final class ModEffects {
                 SharedMonsterAttributes.MOVEMENT_SPEED, "8b1f0f0a-1c2d-4e3f-9a4b-5c6d7e8f9a02", -0.2D, 2);
         withdrawal = new ModPotion("withdrawal", true, 0x663333).registerPotionAttributeModifier(
                 SharedMonsterAttributes.ATTACK_SPEED, "8b1f0f0a-1c2d-4e3f-9a4b-5c6d7e8f9a03", -0.25D, 2);
-        event.getRegistry().registerAll(rush, stamina, haze, blur, recovery, crash, withdrawal);
+        crystalHigh = new ModPotion("crystal_high", false, 0x33BBFF);
+        dustHigh = new ModPotion("dust_high", false, 0xFFFFFF);
+        psychosis = new ModPotion("psychosis", true, 0xAA0000);
+        event.getRegistry().registerAll(rush, stamina, haze, blur, recovery, crash, withdrawal,
+                crystalHigh, dustHigh, psychosis);
     }
 
     private ModEffects() {

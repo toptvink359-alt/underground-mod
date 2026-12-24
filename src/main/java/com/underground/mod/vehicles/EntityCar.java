@@ -6,14 +6,21 @@ import com.underground.mod.main.UndergroundMod;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.InventoryHelper;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -22,9 +29,18 @@ import net.minecraftforge.items.ItemStackHandler;
 import javax.annotation.Nullable;
 
 public class EntityCar extends Entity {
+    /** Тики езды на полном баке (пять минут). */
+    public static final int MAX_FUEL = 6000;
+    private static final DataParameter<Integer> FUEL =
+            EntityDataManager.createKey(EntityCar.class, DataSerializers.VARINT);
+
     public final ItemStackHandler inventory = new ItemStackHandler(Stash.TOTAL);
+    public float wheelAngle;
+    public float prevWheelAngle;
 
     private float speed;
+    private double lastX;
+    private double lastZ;
     private int lerpSteps;
     private double lerpX;
     private double lerpY;
@@ -40,6 +56,15 @@ public class EntityCar extends Entity {
 
     @Override
     protected void entityInit() {
+        dataManager.register(FUEL, 0);
+    }
+
+    public int getFuel() {
+        return dataManager.get(FUEL);
+    }
+
+    public void setFuel(int fuel) {
+        dataManager.set(FUEL, MathHelper.clamp(fuel, 0, MAX_FUEL));
     }
 
     @Override
@@ -70,9 +95,19 @@ public class EntityCar extends Entity {
             return EnumActionResult.PASS;
         }
         if (!world.isRemote) {
+            ItemStack held = player.getHeldItem(hand);
+            int refill = held.getItem() == ModRegistry.fuelCan ? 3000 : held.getItem() == Items.COAL ? 600 : 0;
             if (player.isSneaking()) {
                 player.openGui(UndergroundMod.instance, GuiHandler.STASH, world,
                         getEntityId(), pick(vec).ordinal(), 0);
+            } else if (refill > 0 && getFuel() < MAX_FUEL) {
+                setFuel(getFuel() + refill);
+                if (!player.capabilities.isCreativeMode) {
+                    held.shrink(1);
+                }
+                playSound(SoundEvents.ITEM_BUCKET_FILL, 1F, 0.8F);
+                player.sendStatusMessage(new TextComponentTranslation("message.underground.fuel",
+                        getFuel() * 100 / MAX_FUEL), true);
             } else if (getPassengers().isEmpty()) {
                 player.startRiding(this);
             }
@@ -132,12 +167,28 @@ public class EntityCar extends Entity {
                 rotationYaw += MathHelper.wrapDegrees(lerpYaw - rotationYaw) / lerpSteps;
                 lerpSteps--;
             }
-        } else {
+        } else if (getPassengers().isEmpty()) {
             speed = 0;
             motionX = 0;
             motionZ = 0;
             motionY -= 0.04D;
             move(MoverType.SELF, motionX, motionY, motionZ);
+        }
+
+        if (world.isRemote) {
+            float rad = rotationYaw * 0.017453292F;
+            double forward = -(posX - prevPosX) * MathHelper.sin(rad) + (posZ - prevPosZ) * MathHelper.cos(rad);
+            prevWheelAngle = wheelAngle;
+            wheelAngle += (float) forward * 3F;
+        } else {
+            // Движение присылает клиент водителя, поэтому расход считаем по смещению.
+            double dx = posX - lastX;
+            double dz = posZ - lastZ;
+            if (!getPassengers().isEmpty() && dx * dx + dz * dz > 0.0009D && getFuel() > 0) {
+                setFuel(getFuel() - 1);
+            }
+            lastX = posX;
+            lastZ = posZ;
         }
     }
 
@@ -146,7 +197,7 @@ public class EntityCar extends Entity {
         float gas = 0;
         float turn = 0;
         if (driver instanceof EntityPlayer) {
-            gas = ((EntityPlayer) driver).moveForward;
+            gas = getFuel() > 0 ? ((EntityPlayer) driver).moveForward : 0;
             turn = ((EntityPlayer) driver).moveStrafing;
         }
         speed = MathHelper.clamp(speed * 0.94F + gas * 0.04F, -0.2F, 0.6F);
@@ -179,10 +230,12 @@ public class EntityCar extends Entity {
     @Override
     protected void readEntityFromNBT(NBTTagCompound tag) {
         inventory.deserializeNBT(tag.getCompoundTag("Items"));
+        setFuel(tag.getInteger("Fuel"));
     }
 
     @Override
     protected void writeEntityToNBT(NBTTagCompound tag) {
         tag.setTag("Items", inventory.serializeNBT());
+        tag.setInteger("Fuel", getFuel());
     }
 }
